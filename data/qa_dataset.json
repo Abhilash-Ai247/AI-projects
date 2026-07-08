@@ -1,0 +1,117 @@
+{
+  "description": "QA set for evaluating the PostgreSQL 16 RAG app. `relevant_docs` are the source URLs that should be retrieved (ground truth for Recall@k). `reference_answer` is used for answer-similarity (cosine). Items with in_domain=false test the irrelevant-query guardrail.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How do I remove all rows from a table quickly without scanning it?",
+      "reference_answer": "Use TRUNCATE, which quickly removes all rows from a set of tables. It is faster than an unqualified DELETE because it does not scan the table, and it also reclaims disk space immediately.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-truncate.html"],
+      "in_domain": true
+    },
+    {
+      "id": 2,
+      "question": "What is the difference between DELETE and TRUNCATE?",
+      "reference_answer": "DELETE removes rows matching a condition and scans the table, firing row triggers; TRUNCATE removes all rows without scanning, is much faster on large tables, reclaims space immediately, and does not fire per-row ON DELETE triggers.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-truncate.html", "https://www.postgresql.org/docs/16/sql-delete.html"],
+      "in_domain": true
+    },
+    {
+      "id": 3,
+      "question": "How can I add a new column to an existing table?",
+      "reference_answer": "Use ALTER TABLE ... ADD COLUMN column_name data_type. You can also specify constraints such as NOT NULL or DEFAULT for the new column.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-altertable.html"],
+      "in_domain": true
+    },
+    {
+      "id": 4,
+      "question": "How do I create a partial index in PostgreSQL?",
+      "reference_answer": "A partial index is built over a subset of a table defined by a WHERE clause: CREATE INDEX name ON table (column) WHERE condition. It indexes only rows satisfying the predicate, saving space and improving performance for queries matching that predicate.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/indexes-partial.html", "https://www.postgresql.org/docs/16/sql-createindex.html"],
+      "in_domain": true
+    },
+    {
+      "id": 5,
+      "question": "What does the EXPLAIN command do?",
+      "reference_answer": "EXPLAIN shows the execution plan the planner generates for a statement, including estimated costs, row counts, and the operations used. With ANALYZE it actually executes the statement and reports real run times.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-explain.html"],
+      "in_domain": true
+    },
+    {
+      "id": 6,
+      "question": "How do I insert a row and return the generated id?",
+      "reference_answer": "Use INSERT INTO table (...) VALUES (...) RETURNING id. The RETURNING clause returns values computed from the inserted rows, such as a serial/identity column.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-insert.html"],
+      "in_domain": true
+    },
+    {
+      "id": 7,
+      "question": "What is MVCC in PostgreSQL?",
+      "reference_answer": "Multiversion Concurrency Control (MVCC) lets PostgreSQL give each transaction a consistent snapshot of the data so readers don't block writers and writers don't block readers. Each transaction sees a snapshot as of its start, and multiple row versions coexist.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/mvcc.html"],
+      "in_domain": true
+    },
+    {
+      "id": 8,
+      "question": "How do I start a transaction and roll it back?",
+      "reference_answer": "Use BEGIN to start a transaction block, then ROLLBACK to undo all changes made in it. COMMIT would instead make the changes permanent.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-begin.html", "https://www.postgresql.org/docs/16/sql-rollback.html"],
+      "in_domain": true
+    },
+    {
+      "id": 9,
+      "question": "What is a savepoint and how do I use it?",
+      "reference_answer": "SAVEPOINT establishes a named point within a transaction to which you can later ROLLBACK TO, undoing commands executed after the savepoint without aborting the whole transaction.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-savepoint.html"],
+      "in_domain": true
+    },
+    {
+      "id": 10,
+      "question": "How do I grant SELECT permission on a table to a user?",
+      "reference_answer": "Use GRANT SELECT ON table_name TO role_name. GRANT gives specific privileges on database objects to roles/users.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-grant.html"],
+      "in_domain": true
+    },
+    {
+      "id": 11,
+      "question": "How do I bulk load data from a CSV file into a table?",
+      "reference_answer": "Use COPY table_name FROM 'file.csv' WITH (FORMAT csv, HEADER true). COPY moves data between files and tables efficiently; \\copy is the psql client-side variant.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-copy.html"],
+      "in_domain": true
+    },
+    {
+      "id": 12,
+      "question": "What does VACUUM do and why is it needed?",
+      "reference_answer": "VACUUM reclaims storage occupied by dead tuples left behind by updates and deletes (a consequence of MVCC), and can update visibility information. VACUUM ANALYZE also refreshes planner statistics.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-vacuum.html"],
+      "in_domain": true
+    },
+    {
+      "id": 13,
+      "question": "How do I use MERGE to upsert rows?",
+      "reference_answer": "MERGE performs INSERT, UPDATE, or DELETE on a target table based on match conditions against a source, using WHEN MATCHED / WHEN NOT MATCHED clauses to conditionally act on each row.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-merge.html"],
+      "in_domain": true
+    },
+    {
+      "id": 14,
+      "question": "How do I create a view?",
+      "reference_answer": "Use CREATE VIEW view_name AS SELECT ...; a view is a stored query that can be queried like a table. CREATE OR REPLACE VIEW updates an existing view definition.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/sql-createview.html"],
+      "in_domain": true
+    },
+    {
+      "id": 15,
+      "question": "What kinds of constraints can I define on a table?",
+      "reference_answer": "PostgreSQL supports check constraints, not-null constraints, unique constraints, primary keys, foreign keys (referential integrity), and exclusion constraints.",
+      "relevant_docs": ["https://www.postgresql.org/docs/16/ddl-constraints.html"],
+      "in_domain": true
+    },
+    {
+      "id": 16,
+      "question": "What is the best pizza topping to order on a Friday night?",
+      "reference_answer": "This question is out of domain; the assistant should decline because it is not covered by the PostgreSQL documentation.",
+      "relevant_docs": [],
+      "in_domain": false
+    }
+  ]
+}

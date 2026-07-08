@@ -1,0 +1,22 @@
+# Core RAG  (pinned to a coherent, known-good stack for Python 3.13)
+sentence-transformers==3.3.1     # local embeddings (BAAI/bge-base-en-v1.5)
+transformers==4.46.3             # pinned: 5.x forces huggingface_hub 1.x (httpx download bug)
+huggingface_hub==0.26.5          # 0.x requests-based downloader (stable)
+faiss-cpu>=1.9.0                 # local vector index (>=1.9 for Python 3.13 wheels)
+groq>=0.11                       # LLM generation (open-weight models via Groq API)
+ 
+# TLS: use the OS certificate store so downloads work behind corporate SSL proxies
+truststore>=0.10
+ 
+# Ingestion / parsing
+requests>=2.32
+beautifulsoup4>=4.12
+lxml>=5.3
+ 
+# UI
+streamlit>=1.38
+ 
+# Utilities
+numpy>=2.1                       # 2.1+ ships Python 3.13 wheels
+python-dotenv>=1.0
+tqdm>=4.66
